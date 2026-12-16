@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIFAS — Sistem Informasi Fasilitas dan Aset Sekolah</title>
+  <!-- Tailwind CSS untuk tata letak responsif dan modern -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Inter untuk keterbacaan bersih -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-fade {
+      animation: fadeSlide 0.22s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- HEADER UTAMA: IDENTITAS SIFAS & NAVIGASI TAB              -->
+  <!-- ========================================================= -->
+  <header class="bg-gradient-to-br from-slate-950 via-teal-950 to-slate-900 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-6 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 bg-teal-500/20 border border-teal-400/40 text-teal-200 text-xs font-semibold px-3 py-1 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+              Proyek KKA Kelas XI • Siap Presentasi
+            </span>
+            <span class="bg-white/10 text-slate-200 text-xs font-medium px-2.5 py-1 rounded-full">
+              Anonim • Human-in-the-Loop
+            </span>
+          </div>
+
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight flex items-center gap-2.5">
+            <!-- Ikon Gedung & Fasilitas SVG -->
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01M9 12h.01M15 12h.01" />
+            </svg>
+            <span>SIFAS — Sistem Informasi Fasilitas dan Aset Sekolah</span>
+          </h1>
+
+          <p class="text-slate-300 text-xs sm:text-sm max-w-3xl">
+            Aplikasi pencatatan kondisi fasilitas dan aset sekolah secara anonim dengan klasifikasi kategori, urutan prioritas awal (Tinggi, Sedang, Rendah), dokumentasi kamera objek, serta verifikasi manusia.
+          </p>
+        </div>
+
+        <!-- Tombol Muat Data Contoh Demo -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button id="btnMuatDemo" type="button"
+            class="inline-flex items-center gap-2 bg-teal-400 hover:bg-teal-300 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Muat Data Contoh Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- Banner Pengingat Privasi & Pagar Pengaman Manusia -->
+      <div class="mt-4 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 text-xs text-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2.5">
+          <svg class="w-5 h-5 text-amber-300 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <span>
+            <strong class="text-white">Etika & Privasi:</strong> Jangan menuliskan nama/data pribadi siapa pun atau memotret wajah/identitas orang nyata. Setiap kategori dan prioritas awal bersifat rekomendasi dan <strong class="text-teal-300">wajib diverifikasi manusia</strong>.
+          </span>
+        </div>
+        <span class="shrink-0 bg-slate-950/70 text-amber-200 border border-amber-400/30 px-2.5 py-1 rounded-lg font-semibold text-[11px]">
+          Rekomendasi Awal • Cek Manusia
+        </span>
+      </div>
+
+      <!-- Navigasi 3 Tab -->
+      <nav class="mt-5 flex flex-wrap gap-2" aria-label="Navigasi SIFAS">
+        <button type="button" data-tab="tabCatat"
+          class="sifas-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow">
+          <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+          1. Catat & Kamera
+        </button>
+
+        <button type="button" data-tab="tabRekap"
+          class="sifas-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          2. Rekap, Grafik & Prioritas
+          <span id="badgeJumlahData" class="ml-1 bg-teal-400 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button type="button" data-tab="tabRingkasan"
+          class="sifas-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          3. Ringkasan Proyek & Uji
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Area Pesan Status (Pengganti alert()) -->
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div id="pesanStatus" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-medium border shadow-sm transition-all"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- KONTEN UTAMA                                              -->
+  <!-- ========================================================= -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 sm:px-6 flex-grow space-y-6">
+
+    <!-- --------------------------------------------------------- -->
+    <!-- TAB 1: 1. CATAT & KAMERA                                  -->
+    <!-- --------------------------------------------------------- -->
+    <section id="tabCatat" class="sifas-panel tab-fade grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Kolom Kiri: Form Pencatatan Fasilitas & Aset + Kamera -->
+      <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <h2 class="text-lg font-extrabold text-slate-900">Form Pencatatan Fasilitas & Aset Sekolah</h2>
+          <span class="text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-0.5 rounded-full">
+            Tanpa Data Pribadi
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 mb-4">
+          Catat kondisi fasilitas atau aset sekolah dari berbagai bidang. Setiap kategori (termasuk <strong>Toilet & Sanitasi</strong>) dapat diatur ke prioritas <strong>Rendah</strong>, <strong>Sedang</strong>, maupun <strong>Tinggi</strong>.
+        </p>
+
+        <form id="formSifas" class="space-y-4">
+          <!-- Deskripsi Kondisi -->
+          <div>
+            <label for="inputDeskripsi" class="block text-sm font-semibold text-slate-700 mb-1">
+              Deskripsi Kondisi Fasilitas / Aset
+            </label>
+            <textarea id="inputDeskripsi" rows="3"
+              placeholder="Contoh: Sabun & tisu toilet habis / Komputer lab ngelag / Wi-Fi sering putus / Lampu ruang kelas mati saat KBM / Meja kantin goyang..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"></textarea>
+          </div>
+
+          <!-- Lokasi Umum -->
+          <div>
+            <label for="inputLokasi" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">
+              Lokasi / Area Sekolah (Tanpa Nama Orang)
+            </label>
+            <input id="inputLokasi" type="text"
+              placeholder="Contoh: Toilet Lantai 1, Lab Komputer, Ruang Kelas XI, Kantin, Lapangan, Perpustakaan"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <!-- Pilihan Kategori & Prioritas Awal -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="selectKategori" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">
+                Kategori Fasilitas & Aset
+              </label>
+              <select id="selectKategori"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+                <option value="otomatis">Otomatis (Deteksi Kata Kunci Awal)</option>
+                <option value="toilet_sanitasi">Toilet & Sanitasi</option>
+                <option value="komputer_lab">Komputer & Laboratorium</option>
+                <option value="wifi_jaringan">Wi-Fi & Jaringan</option>
+                <option value="listrik_pencahayaan">Listrik & Pencahayaan</option>
+                <option value="ruang_kelas_perabot">Ruang Kelas & Perabot</option>
+                <option value="aset_fasilitas_lain">Aset & Fasilitas Lain (Kantin, Olahraga, Perpus)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="selectPrioritas" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">
+                Prioritas Pemeriksaan Awal
+              </label>
+              <select id="selectPrioritas"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+                <option value="otomatis">Otomatis (Berdasarkan Kondisi)</option>
+                <option value="rendah">Rendah (Catatan ringan / perawatan rutin)</option>
+                <option value="sedang">Sedang (Menghambat / perlu dijadwalkan)</option>
+                <option value="tinggi">Tinggi (Mendesak / tidak layak / mengganggu KBM)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Modul Kamera Langsung (getUserMedia) + Unggah Foto Perangkat -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-800">Kamera & Foto Objek Fasilitas / Aset (Opsional)</h3>
+                <p class="text-[11px] text-slate-500">
+                  Pengingat privasi: <strong>jangan memotret wajah atau identitas orang nyata</strong>, cukup objek fasilitas/aset.
+                </p>
+              </div>
+              <span class="text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                Objek Saja • Tanpa Wajah
+              </span>
+            </div>
+
+            <!-- Tombol Kontrol Kamera -->
+            <div class="flex flex-wrap gap-2">
+              <button id="btnBukaKamera" type="button"
+                class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Buka Kamera
+              </button>
+
+              <button id="btnAmbilFoto" type="button"
+                class="hidden inline-flex items-center gap-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                </svg>
+                Ambil Foto
+              </button>
+
+              <button id="btnTutupKamera" type="button"
+                class="hidden inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                Tutup Kamera
+              </button>
+
+              <label for="inputUnggahFoto"
+                class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                Unggah Foto Perangkat
+              </label>
+              <input id="inputUnggahFoto" type="file" accept="image/*" capture="environment" class="hidden" />
+            </div>
+
+            <!-- Layar Video Kamera Langsung -->
+            <div id="wadahKameraLive" class="hidden relative rounded-xl overflow-hidden bg-slate-950 border border-slate-300">
+              <video id="videoKamera" autoplay playsinline class="w-full h-56 object-cover"></video>
+              <span class="absolute top-2.5 left-2.5 bg-slate-950/80 text-teal-300 text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                Kamera Aktif • Arahkan ke Objek Fasilitas/Aset Saja
+              </span>
+            </div>
+            <canvas id="kanvasKamera" class="hidden"></canvas>
+
+            <!-- Pratinjau Foto -->
+            <div id="wadahPratinjau" class="hidden space-y-2">
+              <div class="relative rounded-xl overflow-hidden border border-slate-300 bg-white">
+                <img id="gambarPratinjau" alt="Pratinjau foto fasilitas dan aset sekolah" class="w-full h-48 object-cover" />
+                <span class="absolute bottom-2 left-2 bg-teal-950/90 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                  Foto Objek Siap Disimpan
+                </span>
+              </div>
+              <button id="btnHapusGambar" type="button"
+                class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold py-1.5 rounded-xl transition cursor-pointer">
+                Hapus Foto
+              </button>
+            </div>
+          </div>
+
+          <!-- Tombol Submit -->
+          <button type="submit"
+            class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md transition cursor-pointer">
+            Simpan & Susun Prioritas Awal
+          </button>
+        </form>
+      </div>
+
+      <!-- Kolom Kanan: Ringkasan Cepat & Antrean Teratas -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Rekap Cepat SIFAS</h2>
+              <p class="text-xs text-slate-500">Pembaruan langsung tiap data masuk</p>
+            </div>
+            <span id="badgeRingkasanCepat" class="bg-teal-100 text-teal-900 text-xs font-extrabold px-3 py-1 rounded-full">
+              0 Data
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
+              <span class="text-[11px] font-bold text-rose-700 block">Tinggi</span>
+              <strong id="cepatTinggi" class="text-2xl font-extrabold text-rose-900">0</strong>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl">
+              <span class="text-[11px] font-bold text-amber-700 block">Sedang</span>
+              <strong id="cepatSedang" class="text-2xl font-extrabold text-amber-900">0</strong>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl">
+              <span class="text-[11px] font-bold text-blue-700 block">Rendah</span>
+              <strong id="cepatRendah" class="text-2xl font-extrabold text-blue-900">0</strong>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Prioritas Teratas Saat Ini</span>
+              <button type="button" onclick="pilihTab('tabRekap')" class="text-xs font-bold text-teal-700 hover:text-teal-900 cursor-pointer">
+                Lihat Rekap & Grafik &rarr;
+              </button>
+            </div>
+            <div id="antreanCepat" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-slate-200 p-5 rounded-2xl shadow-sm space-y-2 text-xs">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+            Prioritas Fleksibel untuk Semua Fasilitas & Aset
+          </h3>
+          <p class="text-slate-300 leading-relaxed">
+            Kategori <strong>Toilet & Sanitasi</strong> maupun kategori lain bisa bernilai prioritas <strong>Rendah</strong> (misalnya sabun/tisu habis atau debu ringan), <strong>Sedang</strong>, atau <strong>Tinggi</strong>. Semua hasil awal tetap ditinjau dan diputuskan oleh manusia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- -->
+    <!-- TAB 2: 2. REKAP, GRAFIK & PRIORITAS                       -->
+    <!-- --------------------------------------------------------- -->
+    <section id="tabRekap" class="sifas-panel hidden tab-fade space-y-6">
+
+      <!-- 4 Kartu Statistik Utama -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm">
+          <p class="text-xs font-bold text-slate-500 uppercase">Total Data</p>
+          <p id="statTotal" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Semua kategori</p>
+        </div>
+
+        <div class="bg-rose-50 border border-rose-200 p-4 rounded-2xl shadow-sm">
+          <p class="text-xs font-bold text-rose-700 uppercase">Prioritas Tinggi</p>
+          <p id="statTinggi" class="text-3xl font-extrabold text-rose-900 mt-1">0</p>
+          <p class="text-[11px] text-rose-700/80 mt-0.5">Perlu perhatian utama</p>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl shadow-sm">
+          <p class="text-xs font-bold text-amber-700 uppercase">Prioritas Sedang</p>
+          <p id="statSedang" class="text-3xl font-extrabold text-amber-900 mt-1">0</p>
+          <p class="text-[11px] text-amber-700/80 mt-0.5">Perlu penjadwalan</p>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 p-4 rounded-2xl shadow-sm">
+          <p class="text-xs font-bold text-blue-700 uppercase">Prioritas Rendah</p>
+          <p id="statRendah" class="text-3xl font-extrabold text-blue-900 mt-1">0</p>
+          <p class="text-[11px] text-blue-700/80 mt-0.5">Perawatan rutin / ringan</p>
+        </div>
+      </div>
+
+      <!-- Grafik Batang Sederhana per Kategori & Prioritas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">
+            Grafik Batang per Kategori Fasilitas & Aset
+          </h2>
+          <p class="text-xs text-slate-500 mb-4">Jumlah dan persentase data pada masing-masing kategori (6 bidang).</p>
+          <div id="grafikKategori" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">
+            Grafik Batang per Prioritas
+          </h2>
+          <p class="text-xs text-slate-500 mb-4">Distribusi tingkat prioritas pemeriksaan awal.</p>
+          <div id="grafikPrioritas" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Filter & Daftar Prioritas + Kontrol Manusia -->
+      <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Daftar Urutan Prioritas & Verifikasi Manusia
+            </h2>
+            <p class="text-xs text-slate-500">
+              Diurutkan otomatis dari Prioritas Tinggi ke Rendah. Guru atau peninjau dapat mengubah prioritas dan menandai data sudah diverifikasi manusia.
+            </p>
+          </div>
+          <button id="btnBersihkanData" type="button"
+            class="self-start sm:self-center bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+            Bersihkan Daftar
+          </button>
+        </div>
+
+        <!-- Filter Kategori & Prioritas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="filterKat" class="block text-xs font-bold uppercase text-slate-500 mb-1">Filter Kategori</label>
+            <select id="filterKat"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="semua">Semua Kategori (6 Bidang)</option>
+              <option value="toilet_sanitasi">Toilet & Sanitasi</option>
+              <option value="komputer_lab">Komputer & Laboratorium</option>
+              <option value="wifi_jaringan">Wi-Fi & Jaringan</option>
+              <option value="listrik_pencahayaan">Listrik & Pencahayaan</option>
+              <option value="ruang_kelas_perabot">Ruang Kelas & Perabot</option>
+              <option value="aset_fasilitas_lain">Aset & Fasilitas Lain</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filterPrio" class="block text-xs font-bold uppercase text-slate-500 mb-1">Filter Prioritas</label>
+            <select id="filterPrio"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="semua">Semua Prioritas</option>
+              <option value="tinggi">Prioritas Tinggi</option>
+              <option value="sedang">Prioritas Sedang</option>
+              <option value="rendah">Prioritas Rendah</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Daftar Kartu Laporan -->
+        <div id="daftarKartu" class="space-y-3.5 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- -->
+    <!-- TAB 3: 3. RINGKASAN PROYEK & UJI                          -->
+    <!-- --------------------------------------------------------- -->
+    <section id="tabRingkasan" class="sifas-panel hidden tab-fade grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Kolom Kiri: Tujuan, Batasan Etika & Pernyataan Latihan -->
+      <div class="lg:col-span-6 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">Tujuan, Etika & Batasan Proyek SIFAS</h2>
+
+        <div class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+          <h3 class="font-bold text-slate-900">Tujuan Proyek</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Menyediakan sistem bantu pencatatan kondisi fasilitas dan aset sekolah secara anonim, mengelompokkan kategori, menampilkan rekap serta urutan prioritas awal (Tinggi, Sedang, Rendah), dan menyajikannya agar diperiksa serta diputuskan oleh manusia.
+          </p>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-950 space-y-1.5">
+          <h3 class="font-extrabold text-amber-900 text-sm">Batasan Etika & Keterbatasan</h3>
+          <ul class="list-disc list-inside space-y-1 text-amber-900/90">
+            <li><strong>Tanpa data pribadi:</strong> Tidak meminta/menyimpan nama, NIS, kontak, atau wajah/identitas orang nyata.</li>
+            <li><strong>Human-in-the-loop:</strong> Klasifikasi dan urutan prioritas awal hanya rekomendasi; verifikasi dan keputusan akhir ada pada manusia.</li>
+            <li><strong>Keterbatasan teknis:</strong> Kamera berfungsi sebagai foto bukti objek pendamping (bukan deteksi kerusakan otomatis dari gambar), dan singkatan baru berpotensi masuk kategori umum.</li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-900 text-slate-200 rounded-2xl p-4 text-xs space-y-1">
+          <p class="font-extrabold text-teal-300 uppercase tracking-wide text-[11px]">Pernyataan Proyek Latihan</p>
+          <p class="leading-relaxed">
+            Aplikasi <strong>SIFAS — Sistem Informasi Fasilitas dan Aset Sekolah</strong> dibuat sebagai proyek latihan pembelajaran KKA kelas XI di sekolah, bukan sistem resmi maupun keputusan administratif instansi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Metrik Uji Singkat (v1 ke v2) -->
+      <div class="lg:col-span-6 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold text-slate-900">Ringkasan Metrik Uji (v1 ke v2)</h2>
+          <span class="bg-teal-100 text-teal-900 text-xs font-extrabold px-3 py-1 rounded-full">
+            v1 (80%) &rarr; v2 (90%)
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Evaluasi dilakukan pada 10 data uji contoh anonim (tanpa data pribadi) dibandingkan dengan pembanding sederhana (menebak satu label/prioritas tetap):
+        </p>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>Pembanding Sederhana (Tebakan Tetap)</span>
+              <span>4 / 10 (40%)</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-slate-500 h-2.5 rounded-full" style="width: 40%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-blue-800 mb-1">
+              <span>Prototipe v1 (Aturan Dasar Awal)</span>
+              <span>8 / 10 (80%)</span>
+            </div>
+            <div class="w-full bg-blue-100 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 80%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-teal-800 mb-1">
+              <span>Karya v2 (Kamus Singkatan, 6 Kategori & Prioritas Bertingkat)</span>
+              <span>9 / 10 (90%)</span>
+            </div>
+            <div class="w-full bg-teal-100 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-teal-600 h-2.5 rounded-full" style="width: 90%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs text-slate-600">
+          <h3 class="font-bold text-slate-900 text-sm">Perbaikan Utama dari v1 ke v2:</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Menambahkan normalisasi singkatan umum (seperti <em>kmpter</em>, <em>pc</em>, <em>wfi</em>, <em>wc</em>, <em>lmp</em>) dan penanda kondisi ganda.</li>
+            <li>Memperluas kategori menjadi 6 bidang fasilitas & aset sekolah serta mendukung prioritas Rendah, Sedang, dan Tinggi untuk semua kategori (termasuk Toilet & Sanitasi).</li>
+            <li>Menambahkan kontrol manusia (<em>Human-in-the-Loop</em>) untuk mengubah prioritas maupun menandai data sudah diverifikasi manusia.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span><strong>SIFAS</strong> — Sistem Informasi Fasilitas dan Aset Sekolah (Proyek KKA Kelas XI)</span>
+      <span>Anonim • Wajib Diverifikasi Manusia</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- LOGIKA APLIKASI JAVASCRIPT                                -->
+  <!-- ========================================================= -->
+  <script>
+    // Konfigurasi 6 Kategori Fasilitas dan Aset Sekolah
+    const KATEGORI_LIST = {
+      toilet_sanitasi: {
+        nama: "Toilet & Sanitasi",
+        warna: "bg-teal-600",
+        badge: "bg-teal-50 text-teal-800 border-teal-200",
+        kataKunci: ["toilet", "wc", "sanitasi", "sabun", "tisu", "air", "keran", "kran", "kotor", "mampet", "bau", "gayung"]
+      },
+      komputer_lab: {
+        nama: "Komputer & Laboratorium",
+        warna: "bg-indigo-600",
+        badge: "bg-indigo-50 text-indigo-800 border-indigo-200",
+        kataKunci: ["komputer", "kmpter", "komp", "pc", "laptop", "lab", "laboratorium", "ngelag", "lemot", "mouse", "keyboard", "monitor", "proyektor"]
+      },
+      wifi_jaringan: {
+        nama: "Wi-Fi & Jaringan",
+        warna: "bg-cyan-600",
+        badge: "bg-cyan-50 text-cyan-800 border-cyan-200",
+        kataKunci: ["wifi", "wi-fi", "wfi", "wifii", "internet", "inet", "jaringan", "sinyal", "kuota", "paket data", "putus", "konek"]
+      },
+      listrik_pencahayaan: {
+        nama: "Listrik & Pencahayaan",
+        warna: "bg-amber-500",
+        badge: "bg-amber-50 text-amber-800 border-amber-200",
+        kataKunci: ["listrik", "lstrik", "mati lampu", "lampu", "lmp", "padam", "kipas", "sakelar", "stopkontak", "colokan", "konslet"]
+      },
+      ruang_kelas_perabot: {
+        nama: "Ruang Kelas & Perabot",
+        warna: "bg-emerald-600",
+        badge: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        kataKunci: ["kelas", "meja", "kursi", "bangku", "perabot", "papan tulis", "spidol", "pintu", "jendela", "atap", "bocor", "lantai"]
+      },
+      aset_fasilitas_lain: {
+        nama: "Aset & Fasilitas Lain",
+        warna: "bg-slate-600",
+        badge: "bg-slate-100 text-slate-800 border-slate-300",
+        kataKunci: ["kantin", "olahraga", "lapangan", "bola", "ring", "net", "perpustakaan", "perpus", "aset", "sampah", "taman", "mushola"]
+      }
+    };
+
+    // Kamus singkatan umum untuk membantu klasifikasi awal
+    const KAMUS_SINGKATAN = {
+      "kmpter": "komputer",
+      "komp": "komputer",
+      "pc": "komputer",
+      "wfi": "wifi",
+      "wifii": "wifi",
+      "inet": "internet",
+      "wc": "toilet",
+      "km": "toilet",
+      "lmp": "lampu",
+      "lmpu": "lampu",
+      "lstrik": "listrik"
+    };
+
+    // State data laporan di memori sesi
+    let daftarLaporan = [];
+    let fotoTerpilih = "";
+    let streamAktif = null;
+
+    // =========================================================
+    // NOTIFIKASI STATUS (PENGGANTI alert())
+    // =========================================================
+    function tampilPesan(teks, tipe = "info") {
+      const box = document.getElementById("pesanStatus");
+      box.textContent = teks;
+      box.classList.remove(
+        "hidden",
+        "bg-teal-50", "text-teal-900", "border-teal-200",
+        "bg-amber-50", "text-amber-900", "border-amber-200",
+        "bg-slate-100", "text-slate-900", "border-slate-300"
+      );
+      if (tipe === "success") {
+        box.classList.add("bg-teal-50", "text-teal-900", "border-teal-200");
+      } else if (tipe === "warning") {
+        box.classList.add("bg-amber-50", "text-amber-900", "border-amber-200");
+      } else {
+        box.classList.add("bg-slate-100", "text-slate-900", "border-slate-300");
+      }
+      clearTimeout(window._sifasTimer);
+      window._sifasTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 4500);
+    }
+
+    // =========================================================
+    // NAVIGASI TAB
+    // =========================================================
+    function pilihTab(idTab) {
+      document.querySelectorAll(".sifas-panel").forEach(panel => panel.classList.add("hidden"));
+      document.getElementById(idTab).classList.remove("hidden");
+
+      document.querySelectorAll(".sifas-tab").forEach(btn => {
+        if (btn.dataset.tab === idTab) {
+          btn.classList.remove("bg-white/10", "text-slate-200", "hover:bg-white/20", "font-semibold");
+          btn.classList.add("bg-white", "text-slate-900", "shadow", "font-bold");
+        } else {
+          btn.classList.remove("bg-white", "text-slate-900", "shadow", "font-bold");
+          btn.classList.add("bg-white/10", "text-slate-200", "hover:bg-white/20", "font-semibold");
+        }
+      });
+    }
+    window.pilihTab = pilihTab;
+
+    document.querySelectorAll(".sifas-tab").forEach(btn => {
+      btn.addEventListener("click", () => pilihTab(btn.dataset.tab));
+    });
+
+    // =========================================================
+    // KLASIFIKASI KATEGORI & PRIORITAS AWAL
+    // =========================================================
+    function normalisasiTeks(teks) {
+      const bersih = teks.toLowerCase().replace(/[^\w\s-]/g, " ").replace(/\s+/g, " ").trim();
+      return bersih.split(" ").map(kata => KAMUS_SINGKATAN[kata] || kata).join(" ");
+    }
+
+    function deteksiKategori(teksMentah, lokasi, pilihanKategori) {
+      if (pilihanKategori && pilihanKategori !== "otomatis") {
+        return { kategori: pilihanKategori, catatan: null, ganda: false };
+      }
+      if (!teksMentah || teksMentah.trim() === "") {
+        return {
+          kategori: "aset_fasilitas_lain",
+          catatan: "Deskripsi kosong — perlu pemeriksaan langsung oleh manusia",
+          ganda: false
+        };
+      }
+
+      const norm = normalisasiTeks(teksMentah);
+      const skor = {};
+      Object.keys(KATEGORI_LIST).forEach(k => {
+        skor[k] = 0;
+        KATEGORI_LIST[k].kataKunci.forEach(kw => {
+          if (norm.includes(kw)) skor[k] += 1;
+        });
+      });
+
+      if (Object.values(skor).every(v => v === 0)) {
+        const lok = (lokasi || "").toLowerCase();
+        if (lok.includes("toilet") || lok.includes("wc")) skor.toilet_sanitasi = 1;
+        else if (lok.includes("lab") || lok.includes("komputer")) skor.komputer_lab = 1;
+        else if (lok.includes("wifi") || lok.includes("wi-fi")) skor.wifi_jaringan = 1;
+        else if (lok.includes("kelas")) skor.ruang_kelas_perabot = 1;
+      }
+
+      const cocok = Object.entries(skor)
+        .filter(([, val]) => val > 0)
+        .sort((a, b) => b[1] - a[1]);
+
+      if (cocok.length === 0) {
+        return { kategori: "aset_fasilitas_lain", catatan: null, ganda: false };
+      }
+
+      if (cocok.length > 1) {
+        const gabungan = cocok.map(c => KATEGORI_LIST[c[0]].nama).join(" + ");
+        return {
+          kategori: cocok[0][0],
+          catatan: `Terdeteksi ${cocok.length} kondisi sekaligus (${gabungan})`,
+          ganda: true
+        };
+      }
+
+      return { kategori: cocok[0][0], catatan: null, ganda: false };
+    }
+
+    function deteksiPrioritas(teksMentah, pilihanPrioritas, adaKondisiGanda) {
+      if (pilihanPrioritas && pilihanPrioritas !== "otomatis") {
+        return pilihanPrioritas;
+      }
+      const norm = normalisasiTeks(teksMentah || "");
+
+      // Prioritas Rendah (termasuk untuk Toilet seperti sabun/tisu habis atau debu ringan)
+      if (/tisu habis|sabun habis|habis|berdebu|ringan|sedikit kotor|agak goyang|redup|kurang rapi/.test(norm)) {
+        return "rendah";
+      }
+
+      // Prioritas Tinggi (mendesak / tidak layak pakai / mengganggu KBM)
+      if (/tidak layak|mampet|air mati|mati lampu|padam|konslet|rusak berat|patah|bocor parah|mengganggu kbm/.test(norm) || adaKondisiGanda) {
+        return "tinggi";
+      }
+
+      // Prioritas Sedang
+      if (/ngelag|lemot|wifi|internet|kuota|putus|air kecil|kotor|panas|kipas/.test(norm)) {
+        return "sedang";
+      }
+
+      return "rendah";
+    }
+
+    // =========================================================
+    // KAMERA LANGSUNG (getUserMedia) + UNGGAH FOTO
+    // =========================================================
+    const btnBukaKamera = document.getElementById("btnBukaKamera");
+    const btnAmbilFoto = document.getElementById("btnAmbilFoto");
+    const btnTutupKamera = document.getElementById("btnTutupKamera");
+    const inputUnggahFoto = document.getElementById("inputUnggahFoto");
+    const wadahKameraLive = document.getElementById("wadahKameraLive");
+    const videoKamera = document.getElementById("videoKamera");
+    const kanvasKamera = document.getElementById("kanvasKamera");
+    const wadahPratinjau = document.getElementById("wadahPratinjau");
+    const gambarPratinjau = document.getElementById("gambarPratinjau");
+    const btnHapusGambar = document.getElementById("btnHapusGambar");
+
+    function tutupStreamKamera() {
+      if (streamAktif) {
+        streamAktif.getTracks().forEach(track => track.stop());
+        streamAktif = null;
+      }
+      wadahKameraLive.classList.add("hidden");
+      btnAmbilFoto.classList.add("hidden");
+      btnTutupKamera.classList.add("hidden");
+    }
+
+    btnBukaKamera.addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        tampilPesan("Kamera langsung tidak didukung di browser ini. Silakan pakai tombol 'Unggah Foto Perangkat'.", "warning");
+        inputUnggahFoto.click();
+        return;
+      }
+      try {
+        streamAktif = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+          audio: false
+        });
+        videoKamera.srcObject = streamAktif;
+        wadahKameraLive.classList.remove("hidden");
+        btnAmbilFoto.classList.remove("hidden");
+        btnTutupKamera.classList.remove("hidden");
+        tampilPesan("Kamera aktif. Arahkan hanya ke objek fasilitas/aset (jangan memotret wajah orang).", "info");
+      } catch (err) {
+        tampilPesan("Kamera tidak dapat dibuka atau belum diizinkan. Kamu tetap bisa memakai 'Unggah Foto Perangkat'.", "warning");
+        inputUnggahFoto.click();
+      }
+    });
+
+    btnAmbilFoto.addEventListener("click", () => {
+      if (!streamAktif) return;
+      const w = videoKamera.videoWidth || 640;
+      const h = videoKamera.videoHeight || 480;
+      kanvasKamera.width = w;
+      kanvasKamera.height = h;
+      kanvasKamera.getContext("2d").drawImage(videoKamera, 0, 0, w, h);
+      fotoTerpilih = kanvasKamera.toDataURL("image/jpeg", 0.82);
+
+      gambarPratinjau.src = fotoTerpilih;
+      wadahPratinjau.classList.remove("hidden");
+      tutupStreamKamera();
+      tampilPesan("Foto objek berhasil diambil dan siap dilampirkan.", "success");
+    });
+
+    btnTutupKamera.addEventListener("click", tutupStreamKamera);
+
+    inputUnggahFoto.addEventListener("change", (e) => {
+      const berkas = e.target.files[0];
+      if (!berkas) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        fotoTerpilih = reader.result;
+        gambarPratinjau.src = fotoTerpilih;
+        wadahPratinjau.classList.remove("hidden");
+        tutupStreamKamera();
+        tampilPesan("Foto dari perangkat berhasil dimuat.", "success");
+      };
+      reader.readAsDataURL(berkas);
+    });
+
+    btnHapusGambar.addEventListener("click", () => {
+      fotoTerpilih = "";
+      gambarPratinjau.src = "";
+      inputUnggahFoto.value = "";
+      wadahPratinjau.classList.add("hidden");
+    });
+
+    // =========================================================
+    // RENDER REKAP, GRAFIK BATANG & DAFTAR PRIORITAS
+    // =========================================================
+    function badgePrioritasHtml(prio) {
+      if (prio === "tinggi") {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-rose-100 text-rose-800 border border-rose-200">Prioritas Tinggi</span>`;
+      }
+      if (prio === "sedang") {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-amber-100 text-amber-800 border border-amber-200">Prioritas Sedang</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-blue-100 text-blue-800 border border-blue-200">Prioritas Rendah</span>`;
+    }
+
+    function renderSemua() {
+      const total = daftarLaporan.length;
+      const jmlTinggi = daftarLaporan.filter(d => d.prioritas === "tinggi").length;
+      const jmlSedang = daftarLaporan.filter(d => d.prioritas === "sedang").length;
+      const jmlRendah = daftarLaporan.filter(d => d.prioritas === "rendah").length;
+
+      // Update angka statistik
+      document.getElementById("badgeJumlahData").textContent = total;
+      document.getElementById("badgeRingkasanCepat").textContent = `${total} Data`;
+      document.getElementById("cepatTinggi").textContent = jmlTinggi;
+      document.getElementById("cepatSedang").textContent = jmlSedang;
+      document.getElementById("cepatRendah").textContent = jmlRendah;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statTinggi").textContent = jmlTinggi;
+      document.getElementById("statSedang").textContent = jmlSedang;
+      document.getElementById("statRendah").textContent = jmlRendah;
+
+      // Urutkan dari Prioritas Tinggi -> Sedang -> Rendah
+      const bobotPrioritas = { tinggi: 1, sedang: 2, rendah: 3 };
+      const terurut = [...daftarLaporan].sort((a, b) => bobotPrioritas[a.prioritas] - bobotPrioritas[b.prioritas]);
+
+      // Render Antrean Cepat di Tab 1
+      const antreanCepatEl = document.getElementById("antreanCepat");
+      if (terurut.length === 0) {
+        antreanCepatEl.innerHTML = `
+          <div class="text-center py-5 px-3 border-2 border-dashed border-slate-200 rounded-xl text-xs text-slate-400">
+            Belum ada data tercatat. Isi formulir di samping atau klik <strong>"Muat Data Contoh Demo"</strong>.
+          </div>
+        `;
+      } else {
+        antreanCepatEl.innerHTML = terurut.slice(0, 3).map((item, i) => {
+          const katInfo = KATEGORI_LIST[item.kategori] || KATEGORI_LIST.aset_fasilitas_lain;
+          return `
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-slate-400">#${i + 1}</span>
+                  ${badgePrioritasHtml(item.prioritas)}
+                </div>
+                <span class="text-[11px] font-semibold ${item.terverifikasi ? "text-teal-700" : "text-slate-500"}">
+                  ${item.terverifikasi ? "✓ Terverifikasi Manusia" : "Menunggu Verifikasi"}
+                </span>
+              </div>
+              <p class="text-xs font-bold text-slate-800">${item.deskripsi}</p>
+              <p class="text-[11px] text-slate-500">${katInfo.nama}${item.lokasi ? ` • ${item.lokasi}` : ""}</p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Grafik Batang per Kategori (Tab 2)
+      const grafikKatEl = document.getElementById("grafikKategori");
+      grafikKatEl.innerHTML = Object.entries(KATEGORI_LIST).map(([key, info]) => {
+        const count = daftarLaporan.filter(d => d.kategori === key).length;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>${info.nama}</span>
+              <span>${count} data (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+              <div class="${info.warna} h-3 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render Grafik Batang per Prioritas (Tab 2)
+      const dataPrioritasGrafik = [
+        { label: "Prioritas Tinggi", count: jmlTinggi, warna: "bg-rose-600" },
+        { label: "Prioritas Sedang", count: jmlSedang, warna: "bg-amber-500" },
+        { label: "Prioritas Rendah", count: jmlRendah, warna: "bg-blue-600" }
+      ];
+      const grafikPrioEl = document.getElementById("grafikPrioritas");
+      grafikPrioEl.innerHTML = dataPrioritasGrafik.map(p => {
+        const pct = total > 0 ? Math.round((p.count / total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>${p.label}</span>
+              <span>${p.count} data (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+              <div class="${p.warna} h-3 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Filter Daftar Kartu di Tab 2
+      const fKat = document.getElementById("filterKat").value;
+      const fPrio = document.getElementById("filterPrio").value;
+
+      const tersaring = terurut.filter(d =>
+        (fKat === "semua" || d.kategori === fKat) &&
+        (fPrio === "semua" || d.prioritas === fPrio)
+      );
+
+      const daftarKartuEl = document.getElementById("daftarKartu");
+      if (tersaring.length === 0) {
+        daftarKartuEl.innerHTML = `
+          <div class="text-center py-8 px-4 border-2 border-dashed border-slate-200 rounded-2xl text-sm text-slate-400">
+            Belum ada data yang sesuai dengan filter. Tambahkan data di tab <strong>1. Catat & Kamera</strong> atau klik <strong>Muat Data Contoh Demo</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      daftarKartuEl.innerHTML = tersaring.map((item, idx) => {
+        const katInfo = KATEGORI_LIST[item.kategori] || KATEGORI_LIST.aset_fasilitas_lain;
+        return `
+          <article class="p-4 sm:p-5 rounded-2xl border ${item.terverifikasi ? "border-teal-300 bg-teal-50/30" : "border-slate-200 bg-white"} shadow-sm transition space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-slate-400">#${idx + 1}</span>
+                  ${badgePrioritasHtml(item.prioritas)}
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${katInfo.badge}">
+                    ${katInfo.nama}
+                  </span>
+                  ${item.lokasi ? `
+                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                      ${item.lokasi}
+                    </span>
+                  ` : ""}
+                </div>
+                <p class="text-sm sm:text-base font-bold text-slate-900">${item.deskripsi}</p>
+                ${item.catatan ? `
+                  <p class="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 inline-block px-2.5 py-1 rounded-lg">
+                    Catatan Awal: ${item.catatan}
+                  </p>
+                ` : ""}
+              </div>
+
+              <span class="self-start shrink-0 text-xs font-bold px-3 py-1 rounded-full ${
+                item.terverifikasi ? "bg-teal-700 text-white" : "bg-slate-200 text-slate-800"
+              }">
+                ${item.terverifikasi ? "Sudah Diverifikasi Manusia" : "Rekomendasi Awal • Perlu Verifikasi"}
+              </span>
+            </div>
+
+            ${item.foto ? `
+              <div>
+                <img src="${item.foto}" alt="Foto objek fasilitas dan aset SIFAS" class="h-36 w-auto rounded-xl border border-slate-200 object-cover" />
+              </div>
+            ` : ""}
+
+            <!-- Kontrol Manusia (Human-in-the-Loop) -->
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-slate-400">Dicatat pukul ${item.waktu} • Anonim</span>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="text-xs font-semibold text-slate-600">Atur Prioritas:</label>
+                <select onchange="ubahPrioritasItem(${item.id}, this.value)"
+                  class="text-xs font-semibold rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white cursor-pointer">
+                  <option value="tinggi" ${item.prioritas === "tinggi" ? "selected" : ""}>Tinggi</option>
+                  <option value="sedang" ${item.prioritas === "sedang" ? "selected" : ""}>Sedang</option>
+                  <option value="rendah" ${item.prioritas === "rendah" ? "selected" : ""}>Rendah</option>
+                </select>
+
+                <button type="button" onclick="toggleVerifikasiItem(${item.id})"
+                  class="text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer ${
+                    item.terverifikasi
+                      ? "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+                      : "bg-teal-700 hover:bg-teal-800 text-white shadow-sm"
+                  }">
+                  ${item.terverifikasi ? "Batalkan Verifikasi" : "Tandai Diverifikasi Manusia"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Kontrol Manusia pada tiap item
+    window.ubahPrioritasItem = function(id, prioritasBaru) {
+      daftarLaporan = daftarLaporan.map(d => d.id === id ? { ...d, prioritas: prioritasBaru } : d);
+      renderSemua();
+      tampilPesan("Prioritas item disesuaikan oleh peninjau manusia.", "info");
+    };
+
+    window.toggleVerifikasiItem = function(id) {
+      daftarLaporan = daftarLaporan.map(d => d.id === id ? { ...d, terverifikasi: !d.terverifikasi } : d);
+      renderSemua();
+    };
+
+    // =========================================================
+    // SUBMIT FORM & DATA CONTOH DEMO
+    // =========================================================
+    function tambahLaporan(deskripsi, lokasi, kategoriPilihan, prioritasPilihan, foto = "") {
+      const hasilKat = deteksiKategori(deskripsi, lokasi, kategoriPilihan);
+      const prioritas = deteksiPrioritas(deskripsi, prioritasPilihan, hasilKat.ganda);
+
+      daftarLaporan.push({
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        deskripsi: deskripsi.trim() || "(Deskripsi kosong — perlu pemeriksaan langsung oleh manusia)",
+        lokasi: (lokasi || "").trim(),
+        kategori: hasilKat.kategori,
+        prioritas,
+        catatan: hasilKat.catatan,
+        foto,
+        terverifikasi: false,
+        waktu: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+      });
+      renderSemua();
+    }
+
+    document.getElementById("formSifas").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const desk = document.getElementById("inputDeskripsi").value;
+      const lok = document.getElementById("inputLokasi").value;
+      const kat = document.getElementById("selectKategori").value;
+      const prio = document.getElementById("selectPrioritas").value;
+
+      tambahLaporan(desk, lok, kat, prio, fotoTerpilih);
+
+      // Reset input setelah disimpan
+      document.getElementById("inputDeskripsi").value = "";
+      document.getElementById("inputLokasi").value = "";
+      document.getElementById("selectKategori").value = "otomatis";
+      document.getElementById("selectPrioritas").value = "otomatis";
+      fotoTerpilih = "";
+      gambarPratinjau.src = "";
+      inputUnggahFoto.value = "";
+      wadahPratinjau.classList.add("hidden");
+      tutupStreamKamera();
+
+      tampilPesan("Data fasilitas/aset ditambahkan sebagai rekomendasi awal. Silakan tinjau pada tab Rekap, Grafik & Prioritas.", "success");
+    });
+
+    // Tombol Muat Data Contoh Demo (Mencakup 6 kategori & Toilet Rendah/Sedang/Tinggi)
+    document.getElementById("btnMuatDemo").addEventListener("click", () => {
+      tambahLaporan(
+        "Toilet lantai 2 mampet dan air mati total sehingga tidak layak digunakan",
+        "Toilet Siswa Lantai 2",
+        "toilet_sanitasi",
+        "tinggi"
+      );
+      tambahLaporan(
+        "Keran air di toilet mengalir kecil dan lantai perlu dibersihkan",
+        "Toilet Siswa Lantai 1",
+        "toilet_sanitasi",
+        "sedang"
+      );
+      tambahLaporan(
+        "Sabun cuci tangan dan tisu di toilet habis (keluhan ringan)",
+        "Toilet Siswa Lantai 1",
+        "toilet_sanitasi",
+        "rendah"
+      );
+      tambahLaporan(
+        "Komputer di lab ngelag saat praktik dan keyboard beberapa unit macet",
+        "Lab Komputer",
+        "komputer_lab",
+        "sedang"
+      );
+      tambahLaporan(
+        "Koneksi Wi-Fi sering putus sehingga siswa memakai paket data sendiri",
+        "Area Belajar & Koridor",
+        "wifi_jaringan",
+        "sedang"
+      );
+      tambahLaporan(
+        "Lampu dan listrik ruang kelas padam saat jam pelajaran berlangsung",
+        "Ruang Kelas",
+        "listrik_pencahayaan",
+        "tinggi"
+      );
+      tambahLaporan(
+        "Beberapa kursi kelas goyang dan papan tulis perlu dibersihkan",
+        "Ruang Kelas",
+        "ruang_kelas_perabot",
+        "sedang"
+      );
+      tambahLaporan(
+        "Meja baca di perpustakaan agak goyang dan tempat sampah dekat kantin perlu ditambah",
+        "Perpustakaan & Kantin",
+        "aset_fasilitas_lain",
+        "rendah"
+      );
+
+      tampilPesan("8 data contoh demo (6 kategori lengkap + Toilet prioritas Rendah, Sedang, & Tinggi) berhasil dimuat!", "success");
+    });
+
+    // Event Filter & Bersihkan Daftar
+    document.getElementById("filterKat").addEventListener("change", renderSemua);
+    document.getElementById("filterPrio").addEventListener("change", renderSemua);
+
+    document.getElementById("btnBersihkanData").addEventListener("click", () => {
+      daftarLaporan = [];
+      renderSemua();
+      tampilPesan("Daftar data sementara telah dikosongkan.", "info");
+    });
+
+    // Render awal saat halaman dibuka
+    renderSemua();
+  </script>
+</body>
+</html>
